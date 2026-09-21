@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+  <title>Arkadaş daveti — LiftSensei</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a14;
+      color: #e2e8f0;
+      line-height: 1.6;
+      padding: 0 16px;
+    }
+    .container { max-width: 520px; margin: 0 auto; padding: 56px 0 80px; }
+    .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+    .logo-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .logo-name { font-size: 20px; font-weight: 700; color: #fff; }
+    h1 { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    p { color: #94a3b8; margin-bottom: 14px; }
+    .card {
+      background: #12121f; border: 1px solid #1e1e2e; border-radius: 14px;
+      padding: 20px; margin: 24px 0;
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 28px; font-weight: 700; letter-spacing: 3px; color: #a5b4fc;
+      text-align: center; padding: 14px 0; background: #0a0a14; border-radius: 10px;
+      margin-bottom: 16px; user-select: all; -webkit-user-select: all;
+    }
+    .btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      font-size: 16px; font-weight: 700; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid #312e81; background: #6366f1; color: #fff; cursor: pointer;
+      margin-bottom: 10px; font-family: inherit;
+    }
+    .btn.secondary { background: transparent; color: #c7d2fe; }
+    .note { font-size: 13px; color: #64748b; }
+    .hidden { display: none; }
+    .warn { color: #fca5a5; }
+    a { color: #818cf8; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">
+    <div class="logo-icon">🤜🤛</div>
+    <span class="logo-name">LiftSensei</span>
+  </div>
+
+  <h1>Arkadaşlık daveti</h1>
+  <p>Biri seni LiftSensei'de arkadaş olarak eklemek istiyor. Uygulamada kodu gördükten sonra isteği kendin onaylarsın; onaylamadan hiçbir şey gönderilmez.</p>
+  <p lang="en" class="note">Someone wants to add you as a friend on LiftSensei. You confirm the request yourself inside the app.</p>
+
+  <div id="valid" class="card hidden">
+    <div id="code" class="code"></div>
+    <a id="open" class="btn" href="#">Uygulamada aç · Open in app</a>
+    <button id="copy" class="btn secondary" type="button">Kodu kopyala · Copy code</button>
+    <p class="note">Uygulama açılmazsa LiftSensei'nin yüklü olduğundan emin ol; sonra bu sayfaya tekrar dokun ya da kodu uygulamada <strong>Arkadaşlarım</strong> ekranındaki alana yapıştır.</p>
+  </div>
+
+  <div id="invalid" class="card hidden">
+    <p class="warn">Bu bağlantıdaki arkadaş kodu geçersiz görünüyor. Arkadaşından kodu yeniden göndermesini iste.</p>
+  </div>
+
+  <noscript>
+    <div class="card"><p>Bu sayfa kodu göstermek için JavaScript kullanır. Bağlantıdaki <code>code=</code> değerini kopyalayıp uygulamada <strong>Arkadaşlarım</strong> ekranına yapıştırabilirsin.</p></div>
+  </noscript>
+
+  <p class="note">Bu sayfa hiçbir veri toplamaz. Kod, adresin <code>#</code> kısmında taşındığı için tarayıcın onu sunucuya göndermez; yalnızca tarayıcında gösterilir. · <a href="privacy.html">Gizlilik Politikası</a></p>
+</div>
+
+<script>
+(function () {
+  var ALPHABET = /^[A-HJKMNP-Z2-9]{10}$/;
+  var raw = "";
+  // Yeni bağlantılar kodu `#code=…` (fragment) ile taşır: tarayıcı fragment'i sunucuya göndermez.
+  // Eski `?code=…` bağlantıları da okunur.
+  try { raw = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("code") || ""; } catch (e) {}
+  if (!raw) {
+    try { raw = new URLSearchParams(window.location.search).get("code") || ""; } catch (e) {}
+  }
+  var code = raw.toUpperCase().replace(/[\s\-‐-—−]/g, "");
+  var valid = document.getElementById("valid");
+  var invalid = document.getElementById("invalid");
+
+  if (!ALPHABET.test(code)) {
+    invalid.classList.remove("hidden");
+    return;
+  }
+
+  var formatted = code.slice(0, 5) + "-" + code.slice(5);
+  document.getElementById("code").textContent = formatted;
+  document.getElementById("open").setAttribute("href", "liftsensei://friend?code=" + code);
+  valid.classList.remove("hidden");
+
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    var done = function () { copy.textContent = "Kopyalandı · Copied"; };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(formatted).then(done, function () {});
+        return;
+      }
+    } catch (e) {}
+    var range = document.createRange();
+    range.selectNodeContents(document.getElementById("code"));
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  });
+})();
+</script>
+</body>
+</html>

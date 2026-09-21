@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Physical Healthcare</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a14;
+      color: #e2e8f0;
+      line-height: 1.7;
+      padding: 0 16px;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 48px 0 80px; }
+    .logo {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 40px;
+    }
+    .logo-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .logo-name { font-size: 20px; font-weight: 700; color: #fff; }
+    h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .date { font-size: 13px; color: #64748b; margin-bottom: 36px; }
+    h2 {
+      font-size: 17px; font-weight: 700; color: #c7d2fe;
+      margin: 36px 0 12px; padding-bottom: 8px;
+      border-bottom: 1px solid #1e1e2e;
+    }
+    p { color: #94a3b8; margin-bottom: 12px; }
+    ul { color: #94a3b8; padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    a { color: #818cf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .callout {
+      background: #1e1e2e; border-left: 3px solid #6366f1;
+      border-radius: 6px; padding: 14px 16px; margin: 16px 0;
+    }
+    .callout p { margin: 0; color: #c7d2fe; font-size: 14px; }
+    footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid #1e1e2e; }
+    footer p { font-size: 13px; color: #475569; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="logo">
+    <div class="logo-icon">🏃</div>
+    <span class="logo-name">Physical Healthcare</span>
+  </div>
+
+  <h1>Gizlilik Politikası</h1>
+  <p class="date">Son güncelleme: 21 Eylül 2026</p>
+
+  <div class="callout">
+    <p>Bu uygulama kişisel gelişim, bütünsel sağlık ve hareket farkındalığı içindir. Tıbbi tanı veya tedavi hizmeti sunmaz.</p>
+  </div>
+
+  <h2>1. Topladığımız Veriler</h2>
+  <p>Uygulamayı kullanırken aşağıdaki veriler işlenir:</p>
+  <ul>
+    <li><strong>Hesap bilgileri:</strong> E-posta adresi ve ad-soyad (Firebase Authentication aracılığıyla)</li>
+    <li><strong>Profil verileri:</strong> Yaş, boy, kilo, fitness seviyesi, haftalık antrenman günü ve süresi, kişisel hedefler</li>
+    <li><strong>Antrenman verileri:</strong> AI tarafından oluşturulan programlar, tamamlanan set/tekrar kayıtları, seans geçmişi</li>
+    <li><strong>AI koç mesajları:</strong> Uygulama içi sohbet geçmişi</li>
+    <li><strong>Değerlendirme yanıtları:</strong> Girdi değerlendirme formu içerikleri</li>
+    <li><strong>Video ve fotoğraflar (form analizi, salon tarayıcı):</strong> Form analizi için kaydettiğiniz veya seçtiğiniz video ve kareleri, salon ekipmanı taraması için çektiğiniz video ve fotoğraflar — yalnızca ilgili analiz için işlenir. Analiz için gereken videolar geçici olarak Firebase Storage'a yüklenebilir ve analiz biter bitmez (hata olsa da) silinir; kalıcı olarak saklanmaz</li>
+    <li><strong>Yemek fotoğrafları:</strong> Yemek analizi için çektiğiniz veya seçtiğiniz fotoğraf — cihazınızda küçültülür, yalnızca analiz için işlenir, depolanmaz</li>
+    <li><strong>Apple Sağlık özeti:</strong> İzin verirseniz adım sayısı, aktif enerji, kalp hızı ve uyku süresinin günlük özet değerleri (Apple Health'ten okunur ve hesabınızda saklanır)</li>
+    <li><strong>Ağrı modu:</strong> Koç sohbetinde bir bölgede ağrı belirttiğinizde, uygulama mesajı cihazınızda tarar ve yalnızca sizin onayınızla o bölgeyi süreli olarak programdan uzak tutar. Hesabınızda yalnızca bölge adı, yan (sağ/sol) ve bitiş zamanı saklanır; mesaj içeriği bu kayda kopyalanmaz. Koç sohbeti mesajlarınız ise, bu bölümde belirtildiği üzere, koç yanıtı için yapay zekâ hizmet sağlayıcısına iletilir. Bu özellik tıbbi tanı veya tedavi önerisi sunmaz.</li>
+    <li><strong>PR şarkım (isteğe bağlı):</strong> Rekor kartında görünmesi için elle yazdığınız şarkı ve sanatçı adı. Ayarlar'daki varsayılan yalnızca bu cihazda saklanır; bir rekor kartında kullandığınızda ilgili antrenman kaydınıza da yazılır ve antrenmanı sildiğinizde ya da hesabınızı sildiğinizde kaldırılır. Uygulama müzik kütüphanenizi okumaz, müzik izni istemez ve bu metin yapay zekâ hizmet sağlayıcısına gönderilmez.</li>
+    <li><strong>Partner antrenmanı (isteğe bağlı):</strong> Tek kullanımlık bir oturum koduyla eşleştiğinizde, adınız, hedefiniz, seviyeniz, ekipmanınız ve seans süresi ile canlı set ilerlemeniz (hareket adı, tamamlanan set sayısı) ve gönderdiğiniz "Alı çak" karşı taraf için Google Firebase (Firestore) üzerinde geçici bir oturum belgesinde tutulur; karşı taraf yalnızca bunları görür. Oturum ekranından çıktığınızda dinleme sona erer; hesabınızı sildiğinizde ilgili oturum belgeleri silinir ya da bilgileriniz bu belgelerden kaldırılır.</li>
+    <li><strong>Arkadaşlar ve Alı çak (isteğe bağlı):</strong> Arkadaş ekranını ilk açtığınızda size özel kısa bir arkadaş kodu oluşturulur; kod, hesap kimliğiniz ve görünen adınızla birlikte Google Firebase (Firestore) üzerinde saklanır ve kodu bilen (ve giriş yapmış) biri bu adı görüp size istek gönderebilir (arkadaşlık yalnızca sizin onayınızla kurulur). Arkadaşlıklar için iki tarafın kimliği ve görünen adı, isteğin hangi kodla açıldığı, istek durumu ve son "Alı çak" zamanı aynı şekilde saklanır; arkadaşlarınız antrenman, sağlık veya beslenme verilerinizi görmez. Engellediğiniz kişiler için yalnızca kimlikleri ve engelleme zamanı hesabınızda tutulur. Bildirimlere izin verdiyseniz, size gelen arkadaşlık isteği, kabul ve “Alı çak” uygulama kapalıyken de bildirim olarak telefonunuza gelir (aşağıdaki “Bildirim jetonu” maddesine bakın); bildirimleri istediğiniz an iOS Ayarları'ndan kapatabilirsiniz. Profil adınızı değiştirdiğinizde arkadaşlarınızın gördüğü ad, arkadaşlık kayıtlarında ve kodunuzda güncellenir. Kodunuzu istediğiniz an yenileyebilir, arkadaşlıkları silebilir veya hesabınızı silerek tüm bu kayıtları kaldırabilirsiniz. Paylaştığınız arkadaş bağlantısı, kodunuzu bu sitedeki basit bir sayfada gösterir; kod adresin # kısmında taşındığı için tarayıcı onu sunucuya göndermez ve sayfa veri toplamaz.</li>
+    <li><strong>Bildirim jetonu (isteğe bağlı):</strong> Bildirimlere izin verirseniz Apple ve Google'ın push altyapısının cihazınıza ulaşmak için kullandığı anonim cihaz jetonu, hesabınızın profil kaydında saklanır. Jetonu yalnızca size bildirim göndermek için kullanırız; kimliğinizi cihazlar arasında izlemek, reklam veya profil çıkarmak için kullanılmaz. Uygulamayı sildiğinizde ya da bildirimleri kapattığınızda geçersiz jetonlar sunucumuzca temizlenir; hesabınızı sildiğinizde tamamen kaldırılır.</li>
+    <li><strong>Cihaz doğrulama (App Check):</strong> Hizmetimizin yalnızca gerçek LiftSensei uygulamasından çağrılması için Apple App Attest ve Google Firebase App Check kullanılır. Bu doğrulama, isteklerinizle birlikte kısa ömürlü bir doğrulama jetonu gönderir; kalıcı bir cihaz kimliği ya da reklam kimliği oluşturmaz.</li>
+    <li><strong>Kalp atış hızı değişkenliği (HRV):</strong> İzin verirseniz Apple Health'ten okunur ve yalnızca cihazınızda değerlendirilerek hafif hafta (deload) önerisi hesaplanır. HRV değerleri hesabınıza kaydedilmez, sunucularımıza ve yapay zekâ hizmet sağlayıcısına gönderilmez (yalnızca HRV değeri içermeyen genel öneri kartı hesabınızda saklanır); çıkış yaptığınızda ya da Apple Sağlık senkronunu kapattığınızda cihazdan silinir.</li>
+    <li><strong>Duygu durumu kayıtları:</strong> Ruh hali check-in'lerinde girdiğiniz ruh hali, etkenler ve notlar (hesabınızda saklanır)</li>
+    <li><strong>Beslenme kayıtları:</strong> Öğün günlüğüne kaydettiğiniz bilgiler (gün, öğün, tahmini kalori ve makro değerleri, kalem adları)</li>
+  </ul>
+
+  <h2>2. Verileri Nasıl Kullanıyoruz</h2>
+  <ul>
+    <li>Kişiselleştirilmiş antrenman programı oluşturmak</li>
+    <li>AI koç sohbetini sürdürmek ve bağlam sağlamak</li>
+    <li>Hareket formu analizi yapmak</li>
+    <li>Yemek fotoğraflarından kalori ve makro tahmini üretmek ve öğün günlüğünüzü tutmak</li>
+    <li>Bildirim zamanlamalarını belirlemek ve arkadaş bildirimlerini (istek, kabul, Alı çak) iletmek</li>
+    <li>Hesap yönetimi ve kimlik doğrulama</li>
+    <li>İsteğe bağlı partner ve arkadaş özelliklerini (eşleşme, Alı çak) çalıştırmak</li>
+  </ul>
+
+  <h2>3. Veri Paylaşımı</h2>
+  <p>Verileriniz <strong>hiçbir üçüncü tarafla satılmaz veya reklam amacıyla kullanılmaz.</strong></p>
+  <p>Hizmet altyapısı için aşağıdaki sağlayıcılarla paylaşılır:</p>
+  <ul>
+    <li><strong>Google Firebase</strong> (kimlik doğrulama, veritabanı, cloud functions, geçici video depolama, bildirim gönderimi ve uygulama doğrulaması) ve <strong>Apple</strong> (push bildirim ile cihaz doğrulama altyapısı) — ABD merkezli, GDPR uyumlu</li>
+    <li><strong>OpenRouter</strong> ve isteği işleyen yapay zekâ model sağlayıcısı (şu an Google Gemini) — AI program oluşturma, koç sohbeti, antrenman uyarlama, ruh hali özeti, form analizi, salon ekipmanı taraması ve yemek analizi için yalnızca ilgili işlemin gerektirdiği içerik güvenli bağlantıyla iletilir</li>
+  </ul>
+  <p>Yapay zekâ sağlayıcısına iletilebilen veriler:</p>
+  <ul>
+    <li>Profil ve antrenman bilgileri (yaş, boy, kilo, hedef, seviye, ekipman, program ve seans özetleri) ile koç sohbeti mesajları</li>
+    <li>Son duygu durumu kayıtlarınız (ruh hali, etkenler, notlar) — yalnızca ruh sağlığı özeti ve koç önerileri için</li>
+    <li>Apple Sağlık'tan gelen özet değerler (ör. son gecenin uyku süresi, dinlenik nabız) — yalnızca koç önerileri için</li>
+    <li>Ağrı modunu açtıysanız bölge adları (ör. omuz, sağ) — yalnızca o günkü antrenman uyarlaması için; serbest metin gönderilmez</li>
+    <li>Form analizi videosu ve kareleri, salon taraması video ve fotoğrafları, yemek fotoğrafları — yalnızca ilgili analiz için</li>
+  </ul>
+  <p>Bu sağlayıcılar, ilettiğimiz içeriği kendi gizlilik koşullarına göre işler. Verileriniz reklam amacıyla kullanılmaz ve satılmaz.</p>
+
+  <h2>4. Yemek Fotoğrafı Analizi ve Beslenme Kayıtları</h2>
+  <p>Yemek fotoğrafı analizi özelliğini kullandığınızda:</p>
+  <ul>
+    <li>Yemek analizi ve kalori/porsiyon hedefleri yalnızca 18 yaş ve üzeri kullanıcılar içindir; yaşı 18'in altında olan veya bilinmeyen profillerde özellik kapalıdır.</li>
+    <li>Çektiğiniz veya seçtiğiniz yemek fotoğrafı cihazınızda küçültülür ve yalnızca kalori ve makro tahmini üretmek amacıyla, Bölüm 3'te belirtilen AI sağlayıcısına gönderilir. Sağlayıcı tarafındaki işleme, ilgili sağlayıcının kendi gizlilik koşullarına tabidir.</li>
+    <li>Fotoğraf LiftSensei tarafından saklanmaz: depolama alanımıza (Firebase Storage) veya veritabanımıza (Firestore) kaydedilmez ve sunucu kayıtlarına yazılmaz.</li>
+    <li>Öğün günlüğüne kaydettiğiniz bilgiler (gün, öğün, yemek bağlamı, toplam tahmini kalori ve makro değerleri, kalem adları ve kayıt zamanı) hesabınıza bağlı olarak Google Firebase (Firestore) üzerinde saklanır. Hesabınızı sildiğinizde bu kayıtlar diğer verilerinizle birlikte silinir (bkz. Bölüm 5 ve 6).</li>
+  </ul>
+  <div class="callout">
+    <p>Kalori ve makro değerleri fotoğraftan yapılan yaklaşık tahminlerdir; tıbbi veya diyetisyen tavsiyesi değildir, tanı veya tedavi yerine geçmez.</p>
+  </div>
+
+  <h2>5. Veri Saklama Süresi</h2>
+  <p>Verileriniz hesabınız aktif olduğu sürece saklanır. Hesabınızı sildiğinizde tüm kişisel veriler 30 gün içinde kalıcı olarak silinir.</p>
+
+  <h2>6. Verilerinizi Silme</h2>
+  <p>Uygulama içinden <strong>Profil → Hesap → Hesabı Sil</strong> adımlarını izleyerek tüm verilerinizi ve hesabınızı kalıcı olarak silebilirsiniz.</p>
+
+  <h2>7. Çocukların Gizliliği</h2>
+  <p>Uygulama 13 yaş altı bireylere yönelik değildir. 13 yaş altı kullanıcılardan bilerek veri toplanmaz.</p>
+
+  <h2>8. Güvenlik</h2>
+  <p>Verileriniz Firebase güvenlik kuralları ve HTTPS şifrelemesi ile korunmaktadır. Uygulamanın pazarlama veya reklam takibi yoktur.</p>
+
+  <h2>9. Değişiklikler</h2>
+  <p>Bu politika güncellendiğinde uygulama içinde bildirim yapılır. Değişikliklerden sonra uygulamayı kullanmaya devam etmek güncel politikayı kabul anlamına gelir.</p>
+
+  <h2>10. İletişim</h2>
+  <p>Gizlilik ile ilgili sorularınız için: <a href="mailto:furkandogac01@gmail.com">furkandogac01@gmail.com</a></p>
+
+  <footer>
+    <p>© 2025 Physical Healthcare · <a href="terms.html">Kullanım Koşulları</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
